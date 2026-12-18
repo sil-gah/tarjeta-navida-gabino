@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071323">
+  <title>¡Feliz Navidad! - Una pequeña dosis de magia</title>
+  <link rel="stylesheet" href="navidad.css">
+  <script src="navidad.js" defer></script>
+</head>
+<body>
+  <main class="tarjeta">
+    <div class="nieve" aria-hidden="true">
+      <span class="copo copo1">❄</span><span class="copo copo2">✦</span>
+      <span class="copo copo3">❄</span><span class="copo copo4">✦</span>
+      <span class="copo copo5">❄</span><span class="copo copo6">✦</span>
+      <span class="copo copo7">❄</span><span class="copo copo8">✦</span>
+      <span class="copo copo9">✧</span><span class="copo copo10">❄</span>
+    </div>
+    <p class="encabezado">UNA PEQUEÑA DOSIS DE MAGIA</p>
+    <section class="cuerpo">
+      <figure class="ilustracion">
+        <img src="ilustracion_navidad.jpg" alt="Ilustración navideña principal">
+      </figure>
+      <div class="contenido">
+        <h1>¡Feliz Navidad!</h1>
+        <p class="mensaje">Hay regalos que no caben debajo del árbol...</p>
+        <p class="felices"><span aria-hidden="true">* * *</span> ¡Felices Fiestas! <span aria-hidden="true">* * *</span></p>
+        <p class="firma">Con cariño, <strong>Gabino Silva</strong></p>
+        <button type="button" class="boton-regalo" id="abrirRegalo">Abrir Mi regalo</button>
+        <p class="nota-audio" id="estadoAudio" aria-live="polite">Pulsa el botón para descubrir tu regalo y activar la música.</p>
+      </div>
+    </section>
+    <p class="pie">Diciembre 2026</p>
+  </main>
+  <audio id="musicaNavidad" loop preload="none">
+    <source src="musica_navidad.mp3" type="audio/mpeg">
+    Tu navegador no puede reproducir audio.
+  </audio>
+  <dialog class="ventana-regalo" id="ventanaRegalo" aria-labelledby="tituloRegalo">
+    <button type="button" class="cerrar-regalo" id="cerrarRegalo" aria-label="Cerrar regalo">×</button>
+    <p class="titulo-regalo" id="tituloRegalo">¡Que la magia de la Navidad te acompañe!</p>
+    <img src="ilustracion_navidad2.jpg" alt="Ilustración navideña del regalo">
+    <p class="texto-regalo">Te deseo una Navidad llena de alegría, cariño y momentos inolvidables.</p>
+  </dialog>
+</body>
+</html>
