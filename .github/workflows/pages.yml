@@ -23,10 +23,19 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Preparar archivos de la tarjeta
+        run: |
+          mkdir -p dist
+          if [ -f "Tarjeta_Navidad_Gabino_lista_para_GitHub.zip" ]; then
+            unzip -o "Tarjeta_Navidad_Gabino_lista_para_GitHub.zip" -d dist
+          else
+            cp index.html navidad.css navidad.js dist/
+            cp ilustracion_navidad.jpg ilustracion_navidad2.jpg musica_navidad.mp3 dist/
+          fi
       - name: Subir archivos del sitio
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: dist
       - name: Publicar sitio
         id: deployment
         uses: actions/deploy-pages@v4
