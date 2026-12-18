@@ -21,6 +21,7 @@ jobs:
         uses: actions/checkout@v4
       - name: Preparar archivos de la tarjeta
         run: |
+          set -e
           mkdir -p dist
           if [ -f "Tarjeta_Navidad_Gabino_lista_para_GitHub.zip" ]; then
             unzip -o "Tarjeta_Navidad_Gabino_lista_para_GitHub.zip" -d dist
@@ -28,6 +29,21 @@ jobs:
             cp index.html navidad.css navidad.js dist/
             cp ilustracion_navidad.jpg ilustracion_navidad2.jpg musica_navidad.mp3 dist/
           fi
+          # Coloca los recursos en la misma carpeta que index.html aunque el ZIP
+          # los haya guardado dentro de una subcarpeta.
+          for asset in ilustracion_navidad.jpg ilustracion_navidad2.jpg musica_navidad.mp3; do
+            found="$(find dist -type f -name "$asset" -print -quit)"
+            if [ -z "$found" ]; then
+              echo "::error::No se encontró el recurso requerido: $asset"
+              exit 1
+            fi
+            cp "$found" "dist/$asset"
+          done
+          test -f dist/index.html
+          test -f dist/navidad.css
+          test -f dist/navidad.js
+          echo "Archivos publicados:"
+          find dist -maxdepth 1 -type f -printf '%f (%s bytes)\n' | sort
       - name: Subir archivos del sitio
         uses: actions/upload-pages-artifact@v3
         with:
